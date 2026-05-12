@@ -174,66 +174,70 @@ function BottomTabBar({ active, onChange }) {
 // ─── Hero section ─────────────────────────────────────────────────────────────
 function HeroSection({ lot }) {
   return (
-    <div className="relative min-h-[60vh] flex flex-col overflow-hidden">
-      {/* Background: blurred wine bottle */}
-      <div className="absolute inset-0 bg-cover bg-center scale-110 blur-2xl opacity-50"
-        style={{ backgroundImage: `url('${lot.image_url}')` }}/>
-      {/* Vignette */}
-      <div className="absolute inset-0"
-        style={{ background: 'radial-gradient(ellipse at center, rgba(15,15,15,0.5) 0%, rgba(15,15,15,0.85) 60%, #1a1a1a 100%)' }}/>
+    <div className="relative w-full overflow-hidden"
+      style={{ minHeight: '100svh' }}>
+      {/* Full-bleed bottle image */}
+      <div className="absolute inset-0 bg-no-repeat"
+        style={{
+          backgroundImage: `url('${lot.image_url}')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center 35%',
+        }}/>
+      {/* Subtle top fade for top-bar legibility */}
+      <div className="absolute inset-x-0 top-0 h-40 pointer-events-none"
+        style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.55), transparent)' }}/>
+      {/* Bottom gradient to fade into the page background */}
+      <div className="absolute inset-x-0 bottom-0 h-[55%] pointer-events-none"
+        style={{ background: 'linear-gradient(to bottom, transparent 0%, rgba(20,12,12,0.55) 35%, rgba(20,12,12,0.92) 70%, #1a1a1a 100%)' }}/>
+      {/* Faint warm vignette */}
+      <div className="absolute inset-0 pointer-events-none"
+        style={{ background: 'radial-gradient(ellipse at 50% 35%, rgba(192,57,43,0.18), transparent 60%)' }}/>
 
-      <div className="relative z-10 flex flex-col flex-1 px-5 pt-11 pb-5">
+      <div className="relative z-10 flex flex-col min-h-[100svh] px-5 pt-11 pb-8">
         {/* Top bar */}
         <div className="flex items-center justify-between">
           <Link to="/cava" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 rounded-xl flex items-center justify-center transition-transform group-active:scale-90"
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center transition-transform group-active:scale-90 backdrop-blur-md"
               style={{
-                background: 'linear-gradient(135deg, #c0392b, #8b2434)',
-                border: '1px solid rgba(201,169,110,0.25)',
-                boxShadow: 'inset 0 1px 0 rgba(201,169,110,0.18)',
+                background: 'linear-gradient(135deg, rgba(192,57,43,0.85), rgba(139,36,52,0.85))',
+                border: '1px solid rgba(201,169,110,0.35)',
+                boxShadow: 'inset 0 1px 0 rgba(201,169,110,0.22), 0 4px 14px rgba(0,0,0,0.4)',
               }}>
               {Icon.wine('w-4 h-4 text-white')}
             </div>
-            <span className="text-white/80 text-xs font-grotesk font-semibold tracking-widest uppercase">Cepa</span>
+            <span className="text-white text-[13px] font-grotesk font-bold tracking-[0.22em] uppercase drop-shadow-md">Cepa</span>
           </Link>
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full backdrop-blur-sm"
-            style={{ background: 'rgba(201,169,110,0.18)', border: '1px solid rgba(201,169,110,0.35)' }}>
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full backdrop-blur-md"
+            style={{ background: 'rgba(20,15,10,0.55)', border: '1px solid rgba(201,169,110,0.4)' }}>
             <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#c9a96e' }}/>
-            <span className="text-[11px] font-semibold" style={{ color: '#d4b87a' }}>Autenticado</span>
+            <span className="text-[11px] font-semibold" style={{ color: '#e3c890' }}>Autenticado</span>
           </div>
         </div>
 
-        {/* Bottle showcase */}
-        <div className="flex-1 flex items-center justify-center py-6">
-          <div className="relative">
-            <div className="absolute inset-0 -m-8 rounded-full blur-3xl"
-              style={{ background: 'radial-gradient(circle, rgba(192,57,43,0.35), transparent 70%)' }}/>
-            <img src={lot.image_url} alt={lot.name}
-              className="relative h-56 sm:h-64 object-contain drop-shadow-[0_25px_45px_rgba(0,0,0,0.7)]"/>
-          </div>
-        </div>
+        {/* Spacer to push content down to the bottom */}
+        <div className="flex-1"/>
 
-        {/* Wine identity */}
+        {/* Wine identity, anchored to the bottom over the gradient */}
         <div className="text-center">
-          <p className="text-[11px] font-grotesk font-bold tracking-[0.28em] uppercase mb-3"
-            style={{ color: '#d4b87a' }}>{lot.winery.name}</p>
-          <h1 className="font-serif italic font-medium text-white text-[2.4rem] sm:text-[2.8rem] leading-[1.05] mb-1 drop-shadow-lg">
+          <p className="text-[11px] font-grotesk font-bold tracking-[0.32em] uppercase mb-3 drop-shadow"
+            style={{ color: '#e3c890' }}>{lot.winery.name}</p>
+          <h1 className="font-serif italic font-medium text-white text-[2.8rem] sm:text-[3.2rem] leading-[1] mb-2 drop-shadow-[0_4px_18px_rgba(0,0,0,0.65)]">
             {lot.name}
           </h1>
-          <p className="font-grotesk font-bold text-white/85 text-lg tracking-[0.12em] uppercase mb-4">
+          <p className="font-grotesk font-bold text-white text-xl tracking-[0.18em] uppercase mb-5 drop-shadow-md">
             {lot.vintage_year}
           </p>
           <div className="flex flex-wrap justify-center gap-2">
-            <span className="px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm"
-              style={{ background: 'rgba(255,255,255,0.10)', color: 'rgba(255,255,255,0.88)', border: '1px solid rgba(255,255,255,0.2)' }}>
+            <span className="px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-md"
+              style={{ background: 'rgba(20,15,10,0.55)', color: 'rgba(255,255,255,0.95)', border: '1px solid rgba(255,255,255,0.25)' }}>
               {lot.variety}
             </span>
-            <span className="px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm"
-              style={{ background: 'rgba(201,169,110,0.18)', color: '#e3c890', border: '1px solid rgba(201,169,110,0.3)' }}>
+            <span className="px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-md"
+              style={{ background: 'rgba(201,169,110,0.22)', color: '#f0d9a7', border: '1px solid rgba(201,169,110,0.4)' }}>
               {lot.vineyard.location.split(',').slice(-2).join(',').trim()}
             </span>
-            <span className="px-3 py-1 rounded-full text-xs font-mono backdrop-blur-sm"
-              style={{ background: 'rgba(192,57,43,0.25)', color: '#e04e5b', border: '1px solid rgba(192,57,43,0.35)' }}>
+            <span className="px-3 py-1 rounded-full text-xs font-mono backdrop-blur-md"
+              style={{ background: 'rgba(192,57,43,0.35)', color: '#ffb3b8', border: '1px solid rgba(192,57,43,0.5)' }}>
               {lot.lot_code}
             </span>
           </div>
